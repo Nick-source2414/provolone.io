@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Socket.io Game</title>
+    <style>
+         html,
+    body {
+        margin: 0;
+        height: 100%;
+        overflow: scroll;
+        
+    }
+    .center {
+      display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        height: fit-content;
+        border: 5px solid bisque; 
+      }
+    .players {
+      display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        height: fit-content;
+        border: fit-content solid bisque; 
+      }
+    
+    canvas {
+      padding-left: 0;
+      padding-right: 0;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+      width: 800px;
+  }
+    </style>
+  </head>
+  <body>
+    
+  <div class="center">
+    <h1 >provolone.IO</h1>
+    <div id="Leaderboard"></div>
+    <br>
+    <div id="LeaderboardScores"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script></p>
+  </div>
+ <canvas class="canvas" id ="game" ></canvas>
+ <script src="/script.js"></script>
+ <script src="/controller.js"></script>
+  </body>
+</html>
