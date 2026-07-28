@@ -5,8 +5,11 @@ var express = require("express");
 var path = require("path");
 const { emit } = require("process");
 var http = require("http").createServer(app);
-var io = require("socket.io")(http);
+//var io = require("socket.io")(http);
 //Serve the /client folder
+const io = require('socket.io')(http,{
+  perMessageDeflate: false
+});
 var htmlPath = path.join(__dirname, "client");
 app.use(express.static(htmlPath));
 const Colours = ["#e10cff", "#007696", "#f08126", "#2d7d25", "#eb213c"];
@@ -155,9 +158,8 @@ setInterval(() => {
   
   io.sockets.emit("Leaderboard", Leaderboard);
 }, 1000 / 1);
+const PORT = process.env.PORT || 3000;
 
-//Start the server on port 3000
-http.listen(3000, () => {
-  console.log("listening on *:3000");
+app.listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
 });
-//http.listen(80,"192.168.0.39");
