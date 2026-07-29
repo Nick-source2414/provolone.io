@@ -87,7 +87,7 @@ socket.on('Leaderboard',(Leaderboard) => {
   document.getElementById("Leaderboard").innerHTML=""
   for (let i = 0; i < (6); i++){
     
-    NameText=document.createElement()
+    NameText=document.createElement("div")
     
     NameText.innerHTML=(Leaderboard.PlayerNames[i]+":"+Leaderboard.PlayerScores[i]+" ")
     NameText.style.color=Colours[i]
