@@ -18,6 +18,14 @@
         height: fit-content;
         border: 5px solid bisque; 
       }
+      .centerNoBorder {
+      display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        height: fit-content;
+        
+      }
     .players {
       display: flex;
         justify-content: center;
@@ -35,20 +43,47 @@
       display: block;
       width: 800px;
   }
+  .centerRow{
+      display: flex;
+        justify-content: center;
+        flex-direction: row;
+        align-items: center;
+        height: fit-content;
+        
+      }
+  .popUp{
+    width:200px;
+    height:150px;
+    object-fit:fill;
+  }
     </style>
   </head>
   <body>
     
   <div class="center">
-    <h1 >provolone.IO</h1>
+    <h1 ><img src="Provolone.PNG" alt="zimZah" style="width:500px;"></h1>
     <div id="Leaderboard"></div>
     <br>
     <div id="LeaderboardScores"></div>
     <script src="/socket.io/socket.io.js"></script>
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script></p>
   </div>
+  <div class="centerRow">
+    <div class="centerNoBorder">
+    <img src="67.gif" alt="zimZah" class="popUp">
+    <img src="zimZah.gif" alt="zimZah" class="popUp">
+    </div>
  <canvas class="canvas" id ="game" ></canvas>
+ <div class="centerNoBorder">
+ <img src="kamehameharry.gif" alt="zimZah" class="popUp">
+ <img src="shay.PNG" alt="zimZah" class="popUp">
+ <a href="https://www.furzefieldleisurecentre.co.uk/blog/2026/01/30/hyrox-sim-event-october-2026/">hot indian milfs in furzefield</a>
+ </div>
+ </div>
  <script src="/script.js"></script>
  <script src="/controller.js"></script>
+ <div class="centerRow">
+  Enter username: <input type="text" id="UserName" value="Default"><button id="enterName" onclick="ChangeName()">enter</button>
+ </div>
   </body>
 </html>

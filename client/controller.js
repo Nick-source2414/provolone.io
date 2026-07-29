@@ -9,7 +9,7 @@ const playerMovement = {
     left: false,
     right: false,
     init: false
-   
+    
     
   };
 
@@ -47,7 +47,7 @@ const playerMovement = {
 //Make the functions run whenever the events happen
   document.addEventListener('keydown', keyDownHandler, false);
   document.addEventListener('keyup', keyUpHandler, false);
-
+  
   
 //Send the movement to server 5 times / second
 

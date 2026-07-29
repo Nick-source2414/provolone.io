@@ -2,7 +2,7 @@
 var socket = io();
 const PlayerNames = ["purple","blue","orange","green","pink"]
 //PlayerScores = [0,0,0,0,0]
-const Colours = ["#e10cff", "#007696", "#f08126","#2d7d25","#eb213c"];
+const Colours = ["#bc01d5", "#007696", "#f08126", "#2d7d25", "#e21b35","#ffbf00"];
 //initialize canvas
 var canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d")
@@ -43,7 +43,7 @@ socket.on("map",(Map)=>{
       Target.x=i*PlayerSize
       Target.SizeX=PlayerSize
       Target.SizeY=PlayerSize
-      console.log(Target,i)
+      //console.log(Target,i)
       drawPlayer(Target)
 
     }
@@ -75,9 +75,25 @@ function drawPlayer(player) {
   }
     
 }
+function ChangeName(){
+  socket.emit("NameChange",document.getElementById("UserName").value)
+  console.log(document.getElementById("UserName"))
+  
+}
 socket.on('Leaderboard',(Leaderboard) => {
-  document.getElementById("Leaderboard").innerHTML=Leaderboard.PlayerNames.join('  ');
-  document.getElementById("LeaderboardScores").innerHTML=Leaderboard.PlayerScores.join('     ');
+
+  //document.getElementById("Leaderboard").innerHTML=Leaderboard.PlayerNames.join('  ');
+  //document.getElementById("LeaderboardScores").innerHTML=Leaderboard.PlayerScores.join('     ');
+  document.getElementById("Leaderboard").innerHTML=""
+  for (let i = 0; i < (6); i++){
+    
+    NameText=document.createElement()
+    
+    NameText.innerHTML=(Leaderboard.PlayerNames[i]+":"+Leaderboard.PlayerScores[i]+" ")
+    NameText.style.color=Colours[i]
+    document.getElementById("Leaderboard").appendChild(NameText);
+    
+  }
 })
 
 //listen to the server and draw the players

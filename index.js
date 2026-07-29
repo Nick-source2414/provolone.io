@@ -9,10 +9,10 @@ var io = require("socket.io")(http);
 //Serve the /client folder
 var htmlPath = path.join(__dirname, "client");
 app.use(express.static(htmlPath));
-const Colours = ["#e10cff", "#007696", "#f08126", "#2d7d25", "#eb213c"];
-const AfterImages = ["#e09ae9", "#68b7cc", "#f7b783", "#76b570", "#e06777"];
-const PlayerNames = ["purple", "blue", "orange", "green", "pink"];
-const ScoresTemp = [0, 0, 0, 0, 0];
+const Colours = ["#bc01d5", "#007696", "#f08126", "#2d7d25", "#e21b35","#ffbf00"];
+const AfterImages = ["#e09ae9", "#68b7cc", "#f7b783", "#76b570", "#e06777","#f7eba0"];
+const PlayerNames = ["Purple", "Blue", "Orange", "Green", "Pink", "Yellow"];
+const ScoresTemp = [0, 0, 0, 0, 0 ,0];
 //These are boundaries
 const canvasWidth = 2000;
 const canvasHeight = 1000;
@@ -24,8 +24,13 @@ console.log(Collumns, Rows, PossiblePositions);
 TileOwners = [];
 EmptyRow = [];
 console.log(TileOwners);
+PlayerCount=0
+UsedColours=[]
 for (let i = 0; i < Rows; i++) {
-  EmptyRow.push("#525354");
+  
+  EmptyRow.push("#000000");
+  
+  
 }
 console.table(EmptyRow);
 for (let i = 0; i < Collumns; i++) {
@@ -64,19 +69,31 @@ io.on("connection", (socket) => {
       previousX: null,
       previousY: null,
       Active: true,
-      Colour: null,
+      Colour: "#000000",
       AfterImage: null,
       PlayerName: null,
     };
     PlayerCount = 0;
-    console.log(gameState.players[socket.id]);
+    
     for (i in gameState.players) {
       PlayerCount += 1;
     }
-    PlayerInit = gameState.players[socket.id];
-    PlayerInit.Colour = Colours[PlayerCount - 1];
-    PlayerInit.AfterImage = AfterImages[PlayerCount - 1];
-    PlayerInit.PlayerName = PlayerNames[PlayerCount - 1];
+    for (i in Colours){
+      if(!UsedColours.includes(Colours[i])){
+        PlayerInit = gameState.players[socket.id];
+        PlayerInit.Colour = Colours[i];
+        UsedColours.push(PlayerInit.Colour)
+        PlayerInit.AfterImage = AfterImages[i];
+        PlayerInit.PlayerName = PlayerNames[i];
+        console.log(Colours[i],"assigned")
+      break;
+      }else{
+        console.log(Colours[i],"is taken")
+      }
+      
+    }
+    console.log(gameState.players[socket.id].Colour)
+    
   });
 
   socket.on("playerMovement", (playerMovement) => {
@@ -120,11 +137,23 @@ io.on("connection", (socket) => {
     } catch {
       console.log("player x undefined probs");
     }
+    
   });
-
+  socket.on("NameChange",(name)=>{
+    console.log(name)
+    gameState.players[socket.id].PlayerName=name
+    Leaderboard.PlayerNames[Colours.indexOf(gameState.players[socket.id].Colour)]=name
+  });
   socket.on("disconnect", () => {
     //When someone leaves, remove them from the gamestate
+    console.log(socket.id)
+    console.log(UsedColours)
+    UsedColours.splice(UsedColours.indexOf(gameState.players[socket.id].Colour),1)
+    console.log(UsedColours)
     delete gameState.players[socket.id];
+    
+    //gameState.players.splice(socket.id,1)
+    //console.log(gameState.players.Colour.map,"test")
   });
 });
 
@@ -136,7 +165,7 @@ setInterval(() => {
 setInterval(() => {
   //console.log("looping")]
   //console.table(ScoresTemp)
-  Leaderboard.PlayerScores=[0,0,0,0,0]
+  Leaderboard.PlayerScores=[0,0,0,0,0,0]
   for(i in TileOwners){
     //console.log(i)
     for(j in TileOwners[i]){
@@ -152,7 +181,7 @@ setInterval(() => {
     }
   }
 
-  
+  Leaderboard.playerCount=PlayerCount
   io.sockets.emit("Leaderboard", Leaderboard);
 }, 1000 / 1);
 
