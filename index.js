@@ -186,7 +186,9 @@ setInterval(() => {
 }, 1000 / 1);
 
 //Start the server on port 3000
-http.listen(3000, () => {
-  console.log("listening on *:3000");
+const PORT = process.env.PORT || 3000;
+
+http.listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
 });
 //http.listen(80,"192.168.0.39");
